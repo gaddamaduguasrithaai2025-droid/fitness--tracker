@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Stride — Fitness Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Stride home">
+        <span class="brand-mark">S</span>
+        <span>stride<span class="brand-period">.</span></span>
+      </a>
+
+      <div class="side-label">MENU</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+        <button class="nav-link" data-view="activities"><span class="nav-icon">◷</span>Activities</button>
+        <button class="nav-link" data-view="progress"><span class="nav-icon">▥</span>Progress</button>
+        <button class="nav-link" data-view="goals"><span class="nav-icon">◎</span>My goals</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-promo">
+          <div class="promo-icon">✦</div>
+          <p>Small steps add up to big changes.</p>
+          <span>Keep showing up!</span>
+          <div class="promo-orbit orbit-one"></div>
+          <div class="promo-orbit orbit-two"></div>
+        </div>
+        <button class="nav-link reset-link" id="reset-data"><span class="nav-icon">↻</span>Reset my data</button>
+        <div class="profile">
+          <div class="avatar">Y</div>
+          <div><strong>Your fitness</strong><span>Personal tracker</span></div>
+          <span class="profile-dots">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="page-title">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <div class="today-chip"><span class="live-dot"></span><span id="today-label"></span></div>
+          <button class="button button-primary button-small" id="add-activity-top"><span>＋</span> Add activity</button>
+        </div>
+      </header>
+
+      <section class="view active-view" id="dashboard-view">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR PERSONAL FITNESS SPACE</p>
+            <h1>Good things take <span>every step.</span></h1>
+            <p class="subheading">A little progress each day adds up to a lot over time.</p>
+          </div>
+          <div class="date-display"><span class="date-icon">▦</span><span id="full-date"></span></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card steps-card">
+            <div class="stat-top"><span class="stat-icon purple-icon">↗</span><span class="stat-tag">TODAY</span></div>
+            <p class="stat-label">Daily steps</p>
+            <div class="stat-value"><strong id="steps-total">0</strong><span>steps</span></div>
+            <div class="stat-footer"><span id="steps-comparison">Let's get moving</span><span class="stat-illustration">👟</span></div>
+          </article>
+          <article class="stat-card calories-card">
+            <div class="stat-top"><span class="stat-icon orange-icon">♨</span><span class="stat-tag">TODAY</span></div>
+            <p class="stat-label">Calories burned</p>
+            <div class="stat-value"><strong id="calories-total">0</strong><span>kcal</span></div>
+            <div class="stat-footer"><span>Every effort counts</span><span class="stat-illustration">✦</span></div>
+          </article>
+          <article class="stat-card duration-card">
+            <div class="stat-top"><span class="stat-icon blue-icon">◷</span><span class="stat-tag">TODAY</span></div>
+            <p class="stat-label">Workout duration</p>
+            <div class="stat-value"><strong id="duration-total">0</strong><span>min</span></div>
+            <div class="stat-footer"><span>Time well spent</span><span class="stat-illustration">⏱</span></div>
+          </article>
+          <article class="stat-card distance-card">
+            <div class="stat-top"><span class="stat-icon green-icon">⌖</span><span class="stat-tag">ESTIMATED</span></div>
+            <p class="stat-label">Distance covered</p>
+            <div class="stat-value"><strong id="distance-total">0.00</strong><span>km</span></div>
+            <div class="stat-footer"><span>Based on your steps</span><span class="stat-illustration">🌿</span></div>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel goal-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">KEEP YOUR MOMENTUM</p><h2>Daily goal</h2></div>
+              <button class="text-button" data-go-to="goals">Edit goals <span>↗</span></button>
+            </div>
+            <div class="goal-main">
+              <div class="goal-ring" id="goal-ring">
+                <div class="ring-inner"><strong id="goal-percent">0%</strong><span>completed</span></div>
+              </div>
+              <div class="goal-copy">
+                <div class="goal-achievement"><span class="achievement-icon">✦</span><strong id="goal-message">Your journey starts here</strong></div>
+                <p><strong id="steps-in-goal">0</strong> of <span id="step-goal-value">8,000</span> steps</p>
+                <div class="progress-track"><div id="step-progress-bar" class="progress-fill"></div></div>
+                <span class="goal-hint" id="steps-remaining">Add an activity to get started</span>
+              </div>
+            </div>
+            <div class="mini-goals">
+              <div><span class="mini-dot orange-dot"></span><span>Calories</span><strong id="calorie-goal-progress">0 / 500 kcal</strong></div>
+              <div><span class="mini-dot blue-dot"></span><span>Active time</span><strong id="duration-goal-progress">0 / 60 min</strong></div>
+            </div>
+          </article>
+
+          <article class="panel quote-panel">
+            <div class="quote-sparkle">✦</div>
+            <p class="eyebrow">A THOUGHT FOR TODAY</p>
+            <blockquote id="motivation-quote">“The only bad workout is the one that didn't happen.”</blockquote>
+            <div class="quote-author"><span class="quote-line"></span><span id="quote-author">Keep moving forward</span></div>
+            <div class="quote-decoration">“</div>
+          </article>
+        </div>
+
+        <article class="panel chart-panel">
+          <div class="panel-heading chart-heading">
+            <div><p class="eyebrow">YOUR ACTIVITY AT A GLANCE</p><h2>Progress overview</h2></div>
+            <div class="chart-controls" role="group" aria-label="Progress time period">
+              <button class="period-button active" data-period="week">Week</button>
+              <button class="period-button" data-period="month">Month</button>
+              <button class="period-button" data-period="year">Year</button>
+            </div>
+          </div>
+          <div class="chart-summary"><span class="chart-legend"><i class="legend-dot steps-legend"></i>Steps</span><span class="chart-legend"><i class="legend-dot calories-legend"></i>Calories</span><span class="chart-range" id="chart-range-label">Last 7 days</span></div>
+          <div class="chart-wrap"><canvas id="progress-chart" aria-label="Chart showing steps and calories over time"></canvas><div class="chart-fallback" id="chart-fallback" hidden>Chart couldn't load. Check your internet connection to load Chart.js.</div></div>
+        </article>
+
+        <article class="panel recent-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">YOUR LATEST MOVES</p><h2>Recent activities</h2></div>
+            <button class="text-button" data-go-to="activities">View all <span>→</span></button>
+          </div>
+          <div class="activity-list" id="recent-activities"></div>
+          <div class="empty-state" id="recent-empty"><span class="empty-icon">✦</span><strong>No activities yet</strong><span>Add your first workout and your progress will show up here.</span><button class="button button-light" data-open-form>Add an activity</button></div>
+        </article>
+      </section>
+
+      <section class="view" id="activities-view">
+        <div class="section-intro">
+          <div><p class="eyebrow">YOUR MOVEMENT, ALL IN ONE PLACE</p><h1>Activity history</h1><p class="subheading">Track every workout and celebrate how far you've come.</p></div>
+          <button class="button button-primary" data-open-form><span>＋</span> Add activity</button>
+        </div>
+        <article class="panel history-panel">
+          <div class="panel-heading history-heading">
+            <div><p class="eyebrow">WORKOUT LOG</p><h2>All activities <span class="count-pill" id="activity-count">0</span></h2></div>
+            <div class="history-filters">
+              <label class="sr-only" for="activity-filter">Filter activity history</label>
+              <select id="activity-filter"><option value="all">All time</option><option value="week">Last 7 days</option><option value="month">This month</option></select>
+              <label class="sr-only" for="type-filter">Filter by exercise type</label>
+              <select id="type-filter"><option value="all">All types</option><option>Walking</option><option>Running</option><option>Cycling</option><option>Gym</option><option>Yoga</option></select>
+            </div>
+          </div>
+          <div class="activity-list full-activity-list" id="all-activities"></div>
+          <div class="empty-state" id="history-empty"><span class="empty-icon">◷</span><strong>No activities match</strong><span>Your saved workouts will appear here.</span></div>
+        </article>
+      </section>
+
+      <section class="view" id="progress-view">
+        <div class="section-intro">
+          <div><p class="eyebrow">NOTICE HOW FAR YOU'VE COME</p><h1>Your progress</h1><p class="subheading">Small wins today make stronger habits tomorrow.</p></div>
+          <div class="chart-controls progress-period-controls" role="group" aria-label="Progress time period">
+            <button class="period-button active" data-period="week">Week</button>
+            <button class="period-button" data-period="month">Month</button>
+            <button class="period-button" data-period="year">Year</button>
+          </div>
+        </div>
+        <div class="progress-summary-grid">
+          <article class="summary-card"><span class="summary-icon purple-icon">↗</span><span class="summary-label">Total steps</span><strong id="period-steps">0</strong><span id="period-steps-caption">This week</span></article>
+          <article class="summary-card"><span class="summary-icon orange-icon">♨</span><span class="summary-label">Calories burned</span><strong id="period-calories">0 <small>kcal</small></strong><span id="period-calories-caption">This week</span></article>
+          <article class="summary-card"><span class="summary-icon blue-icon">◷</span><span class="summary-label">Workout time</span><strong id="period-duration">0 <small>min</small></strong><span id="period-duration-caption">This week</span></article>
+          <article class="summary-card"><span class="summary-icon green-icon">✦</span><span class="summary-label">Activities</span><strong id="period-activities">0</strong><span id="period-activities-caption">This week</span></article>
+        </div>
+        <article class="panel chart-panel large-chart-panel">
+          <div class="panel-heading"><div><p class="eyebrow">CONSISTENCY IS EVERYTHING</p><h2>Steps & calories</h2></div></div>
+          <div class="chart-summary"><span class="chart-legend"><i class="legend-dot steps-legend"></i>Steps</span><span class="chart-legend"><i class="legend-dot calories-legend"></i>Calories</span></div>
+          <div class="chart-wrap"><canvas id="progress-chart-large" aria-label="Detailed chart showing steps and calories"></canvas></div>
+        </article>
+        <article class="panel activity-breakdown">
+          <div class="panel-heading"><div><p class="eyebrow">FIND YOUR RHYTHM</p><h2>Activity breakdown</h2></div></div>
+          <div id="type-breakdown" class="breakdown-list"></div>
+        </article>
+      </section>
+
+      <section class="view" id="goals-view">
+        <div class="section-intro">
+          <div><p class="eyebrow">MAKE IT YOUR OWN</p><h1>Your daily goals</h1><p class="subheading">Choose a target that feels right for you. You can change it anytime.</p></div>
+        </div>
+        <article class="panel goals-settings-panel">
+          <div class="panel-heading"><div><p class="eyebrow">AIM FOR PROGRESS, NOT PERFECTION</p><h2>Set your targets</h2></div><span class="goals-badge">✦ Your goals</span></div>
+          <form id="goals-form" class="goals-form">
+            <label class="goal-input-row"><span class="goal-input-icon purple-icon">↗</span><span class="goal-input-copy"><strong>Daily steps</strong><small>Count your steps throughout the day</small></span><span class="input-with-unit"><input id="goal-steps" type="number" min="1" max="100000" required><span>steps</span></span></label>
+            <label class="goal-input-row"><span class="goal-input-icon orange-icon">♨</span><span class="goal-input-copy"><strong>Calories burned</strong><small>Set a daily active calorie target</small></span><span class="input-with-unit"><input id="goal-calories" type="number" min="1" max="10000" required><span>kcal</span></span></label>
+            <label class="goal-input-row"><span class="goal-input-icon blue-icon">◷</span><span class="goal-input-copy"><strong>Active time</strong><small>Minutes spent moving each day</small></span><span class="input-with-unit"><input id="goal-duration" type="number" min="1" max="1440" required><span>min</span></span></label>
+            <div class="goal-form-footer"><span>Goals are saved on this device.</span><button class="button button-primary" type="submit">Save my goals <span>→</span></button></div>
+          </form>
+        </article>
+        <div class="quote-note"><span>✦</span><p><strong>Remember:</strong> Your goals are here to encourage you, not pressure you. Listen to your body and celebrate your progress.</p></div>
+      </section>
+
+      <footer class="app-footer"><span>Made for your everyday wins <span class="footer-heart">♥</span></span><span>Stride Fitness Tracker · Your data stays on this device</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="activity-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading"><div><p class="eyebrow">LOG YOUR MOVEMENT</p><h2 id="modal-title">Add an activity</h2></div><button class="close-button" id="close-modal" aria-label="Close dialog">×</button></div>
+      <form id="activity-form">
+        <input type="hidden" id="activity-id">
+        <label class="field-label" for="activity-name">Activity name</label>
+        <input class="form-control" id="activity-name" type="text" maxlength="60" placeholder="e.g. Morning walk" required>
+        <div class="form-row">
+          <div><label class="field-label" for="activity-type">Exercise type</label><select class="form-control" id="activity-type" required><option value="Walking">Walking</option><option value="Running">Running</option><option value="Cycling">Cycling</option><option value="Gym">Gym</option><option value="Yoga">Yoga</option></select></div>
+          <div><label class="field-label" for="activity-date">Date</label><input class="form-control" id="activity-date" type="date" required></div>
+        </div>
+        <div class="form-row form-row-three">
+          <div><label class="field-label" for="activity-duration">Duration <span>(min)</span></label><input class="form-control" id="activity-duration" type="number" min="1" max="1440" placeholder="30" required></div>
+          <div><label class="field-label" for="activity-calories">Calories <span>(kcal)</span></label><input class="form-control" id="activity-calories" type="number" min="0" max="50000" placeholder="180" required></div>
+          <div><label class="field-label" for="activity-steps">Steps</label><input class="form-control" id="activity-steps" type="number" min="0" max="200000" placeholder="3000" required></div>
+        </div>
+        <p class="form-hint">Tip: For activities like yoga or cycling, enter 0 steps if you don't have a step count.</p>
+        <div class="modal-actions"><button class="button button-light" type="button" id="cancel-modal">Cancel</button><button class="button button-primary" type="submit" id="save-activity">Save activity <span>→</span></button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
